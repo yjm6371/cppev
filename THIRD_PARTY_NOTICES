@@ -1,0 +1,23 @@
+Third-Party Notices
+===================
+
+cppev bundles or depends on the following third-party components.
+
+
+cJSON
+-----
+
+Location: extensions/third_party/cjson/
+License:   MIT License
+Copyright: Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
+
+cJSON is vendored and compiled into the cppev_ext_json static library.
+See extensions/third_party/cjson/cJSON.h for the full license text.
+
+
+Design Inspiration
+------------------
+
+cppev's Reactor architecture and API style are inspired by
+[muduo](https://github.com/chenshuo/muduo) (BSD-style license).
+No muduo source code is included in this repository.

@@ -1,0 +1,110 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CPPEV_BUILD_TESTS": "OFF"
+      }
+    },
+    {
+      "name": "cross-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "CPPEV_BUILD_EXAMPLES": "OFF",
+        "CPPEV_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
+      "name": "host-debug",
+      "displayName": "Host — Debug (ASan + UBSan)",
+      "description": "Host machine debug build with AddressSanitizer and UBSan enabled",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CPPEV_BUILD_TESTS": "ON",
+        "CPPEV_ENABLE_SANITIZERS": "ON"
+      }
+    },
+    {
+      "name": "host-release",
+      "displayName": "Host — Release",
+      "description": "Host machine optimized release build",
+      "inherits": "base",
+      "cacheVariables": {
+        "CPPEV_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "embedded-minimal",
+      "displayName": "Embedded — minimal (host compiler, no extensions)",
+      "description": "Release build without any optional extensions or examples; suitable for size-constrained targets compiled on the host",
+      "inherits": "base",
+      "cacheVariables": {
+        "CPPEV_BUILD_EXTENSIONS": "OFF",
+        "CPPEV_BUILD_EXAMPLES": "OFF",
+        "CPPEV_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
+      "name": "embedded-tls",
+      "displayName": "Embedded — TLS only (host compiler)",
+      "description": "Release build with only the TLS extension enabled; requires OpenSSL on the host",
+      "inherits": "base",
+      "cacheVariables": {
+        "CPPEV_BUILD_EXAMPLES": "OFF",
+        "CPPEV_ENABLE_SANITIZERS": "OFF"
+      }
+    },
+    {
+      "name": "arm32-minimal",
+      "displayName": "ARM 32-bit — minimal cross build",
+      "description": "Cross-compile for arm-linux-gnueabihf without any extensions",
+      "inherits": "cross-base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-linux-gnueabihf.cmake",
+      "cacheVariables": {
+        "CPPEV_BUILD_EXTENSIONS": "OFF"
+      }
+    },
+    {
+      "name": "arm32-tls",
+      "displayName": "ARM 32-bit — TLS cross build",
+      "description": "Cross-compile for arm-linux-gnueabihf with TLS extension; set CMAKE_SYSROOT or OPENSSL_ROOT_DIR",
+      "inherits": "cross-base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-linux-gnueabihf.cmake"
+    },
+    {
+      "name": "aarch64-minimal",
+      "displayName": "AArch64 — minimal cross build",
+      "description": "Cross-compile for aarch64-linux-gnu without any extensions",
+      "inherits": "cross-base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/aarch64-linux-gnu.cmake",
+      "cacheVariables": {
+        "CPPEV_BUILD_EXTENSIONS": "OFF"
+      }
+    },
+    {
+      "name": "aarch64-tls",
+      "displayName": "AArch64 — TLS cross build",
+      "description": "Cross-compile for aarch64-linux-gnu with TLS extension; set CMAKE_SYSROOT or OPENSSL_ROOT_DIR",
+      "inherits": "cross-base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/aarch64-linux-gnu.cmake"
+    }
+  ],
+  "buildPresets": [
+    { "name": "host-debug",       "configurePreset": "host-debug" },
+    { "name": "host-release",     "configurePreset": "host-release" },
+    { "name": "embedded-minimal", "configurePreset": "embedded-minimal" },
+    { "name": "embedded-tls",     "configurePreset": "embedded-tls" },
+    { "name": "arm32-minimal",    "configurePreset": "arm32-minimal" },
+    { "name": "arm32-tls",        "configurePreset": "arm32-tls" },
+    { "name": "aarch64-minimal",  "configurePreset": "aarch64-minimal" },
+    { "name": "aarch64-tls",      "configurePreset": "aarch64-tls" }
+  ]
+}
