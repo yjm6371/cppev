@@ -1,0 +1,25 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+
+# cppev_event links Threads::Threads on Linux; resolve it for downstream projects.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    find_dependency(Threads)
+endif()
+
+# Optional extension targets may be present depending on how cppev was built.
+# Resolve their third-party packages when the corresponding target exists.
+include("${CMAKE_CURRENT_LIST_DIR}/cppevTargets.cmake")
+
+if(TARGET cppev::cppev_ext_curl AND NOT TARGET CURL::libcurl)
+    find_dependency(CURL)
+endif()
+
+if(TARGET cppev::cppev_ext_tls AND NOT TARGET OpenSSL::SSL)
+    find_dependency(OpenSSL)
+endif()
+
+# cppev_ext_mqtt links libmosquitto without a CMake package; consumers must
+# ensure libmosquitto is on the link path (e.g. via MOSQUITTO_ROOT or sysroot).
+
+set(CPPEV_VERSION @PROJECT_VERSION@)
